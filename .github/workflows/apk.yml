@@ -3,11 +3,11 @@ on: [push, workflow_dispatch]
 jobs:
   apk:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: jinawi_app
     steps:
       - uses: actions/checkout@v5
+        with:
+          repository: hezron2304/jinawi
+          ref: zoe-V1.0
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -16,9 +16,8 @@ jobs:
         with:
           flutter-version: 3.41.5
       - run: flutter pub get
-      - run: sed -i '/org.gradle.java.home/d' android/gradle.properties
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v6
         with:
-          name: jinawi-apk
-          path: jinawi_app/build/app/outputs/flutter-apk/app-release.apk
+          name: jinawi-zoe-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
