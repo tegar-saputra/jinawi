@@ -14,7 +14,7 @@ jobs:
           java-version: 17
       - uses: subosito/flutter-action@v2
         with:
-          channel: stable
+          flutter-version: 3.41.5
       - run: flutter pub get
       - run: sed -i '/org.gradle.java.home/d' android/gradle.properties
       - run: flutter build apk --release
