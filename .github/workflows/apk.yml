@@ -16,6 +16,7 @@ jobs:
         with:
           channel: stable
       - run: flutter pub get
+      - run: sed -i '/org.gradle.java.home/d' android/gradle.properties
       - run: flutter build apk --release
       - uses: actions/upload-artifact@v6
         with:
